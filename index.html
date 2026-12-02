@@ -3,247 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cook Systems Consulting | Operations Consulting for Small Business</title>
-    <meta name="description" content="Cook Systems Consulting helps small businesses run better — people, process, and systems. Practical operations help, with automation and AI only where they fit.">
+    <title>Cook Systems Consulting</title>
+    <meta name="description" content="Operations and web consulting for small businesses. David Cook helps with how the business runs, and with the website that explains it.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="nav" id="nav">
-        <div class="nav-inner">
-            <a href="#" class="nav-logo">
-                <span class="logo-mark">DC</span>
-                <span class="logo-text">David Cook</span>
-            </a>
-            <div class="nav-links" id="navLinks">
-                <a href="#services">Services</a>
-                <a href="#about">About</a>
-                <a href="#how-it-works">How It Works</a>
-                <a href="#contact">Contact</a>
-            </div>
-            <a href="#contact" class="nav-cta">Let's Talk</a>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="nav" id="nav">
+        <a class="nav-brand" href="#top">Cook Systems</a>
+        <nav class="nav-links" id="navLinks" aria-label="Sections">
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#work">Work</a>
+            <a href="#resume">Resume</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <a class="nav-cta" href="#contact">Get in touch</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+    <div class="page">
+        <header class="nameblock" id="top">
+            <h1>Cook Systems Consulting</h1>
+            <p class="subtitle">Operations and web consulting for small businesses.</p>
+        </header>
 
-    <!-- Hero -->
-    <section class="hero" id="hero">
-        <div class="hero-bg"></div>
-        <div class="container hero-content">
-            <div class="hero-badge fade-up">Operations Consulting</div>
-            <h1 class="hero-title fade-up" data-delay="100">
-                Hi, I'm<br>
-                <span class="accent">David.</span>
-            </h1>
-            <p class="hero-sub fade-up" data-delay="200">
-                I help small businesses run better — the people, the process, and the systems that hold the day-to-day together.
-            </p>
-            <div class="hero-actions fade-up" data-delay="300">
-                <a href="#contact" class="btn btn-primary">Book a Consultation</a>
-                <a href="#services" class="btn btn-outline">See Our Services</a>
-            </div>
-        </div>
-        <div class="hero-scroll fade-up" data-delay="500">
-            <div class="scroll-line"></div>
-        </div>
-    </section>
+        <aside class="sidecard" aria-label="Contact">
+            <p class="sidecard-label">Based in</p>
+            <p class="sidecard-place">Omaha, NE</p>
+            <a class="btn btn-dark" href="#contact">Get in touch</a>
+            <a class="btn btn-line" href="https://www.linkedin.com/in/davidandersoncook/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        </aside>
 
-    <!-- Services -->
-    <section class="services" id="services">
-        <div class="container">
-            <div class="section-header fade-up">
-                <span class="section-label">What I Do</span>
-                <h2 class="section-title">Built around how<br>the business runs</h2>
-                <p class="section-sub">Every engagement is tailored. No cookie-cutter playbooks — just practical help for your people, your process, and the systems around them.</p>
-            </div>
-            <div class="services-grid">
-                <div class="service-card fade-up" data-delay="0">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M6 38L14 26L22 30L30 18L42 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="42" cy="10" r="3" stroke="currentColor" stroke-width="2.5"/>
-                            <path d="M6 42H42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-                        </svg>
+        <main id="main">
+            <section class="reveal" id="about">
+                <h2>About</h2>
+                <p id="aboutText"></p>
+            </section>
+
+            <section class="reveal" id="services">
+                <h2>Services</h2>
+                <div class="cards">
+                    <article class="card reveal">
+                        <h3>Operations Consulting</h3>
+                        <p>The work starts with how the business actually runs. I look at the people doing the work, the process they follow, and the systems around them — then help you decide what to change, what to leave alone, and how to make it stick.</p>
+                    </article>
+                    <article class="card reveal">
+                        <h3>Web Consulting</h3>
+                        <p>I design, build, and update websites for small businesses. A clear explanation of the work, a way for people to get in touch, and changes when the business changes.</p>
+                    </article>
+                </div>
+                <p class="aside-note">AI is a supporting tool, not the starting point. When it genuinely helps an operation, I can help fit it in. If it doesn't help, we don't add it.</p>
+            </section>
+
+            <section class="reveal" id="work">
+                <h2>Work</h2>
+                <div class="project-grid" id="projectGrid"></div>
+            </section>
+
+            <section class="reveal" id="resume">
+                <h2>Resume</h2>
+                <p class="section-note">Roles and education are filled in.</p>
+                <div id="resumeRoot"></div>
+            </section>
+
+            <section class="reveal" id="contact">
+                <h2>Contact</h2>
+                <p>Whether something specific is stuck or you want a second set of eyes on how things run, I'd like to hear from you. Every engagement starts with a conversation.</p>
+                <p class="email"><a href="mailto:david@cooksystemsconsulting.com">david@cooksystemsconsulting.com</a></p>
+                <form id="contactForm" action="https://formspree.io/f/mvzwoqep" method="POST">
+                    <div class="field">
+                        <input type="text" id="name" name="name" required autocomplete="name" placeholder=" ">
+                        <label for="name">Name</label>
                     </div>
-                    <div class="service-number">01</div>
-                    <h3>Operations Consulting</h3>
-                    <p>The work starts with how the business actually runs. I look at the people doing the work, the process they follow, and the systems around them — then help you decide what to change, what to leave alone, and how to make it stick.</p>
-                    <ul class="service-list">
-                        <li>How the work actually gets done</li>
-                        <li>People, process, and systems</li>
-                        <li>What to fix first</li>
-                        <li>Change the team can carry</li>
-                    </ul>
-                </div>
-                <div class="service-card fade-up" data-delay="150">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M8 12H16V20H8V12Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-                            <path d="M32 28H40V36H32V28Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-                            <path d="M20 28H28V36H20V28Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-                            <path d="M16 16H32V16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-                            <path d="M36 16V28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-                            <path d="M24 16V28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-                        </svg>
+                    <div class="field">
+                        <input type="email" id="email" name="email" required autocomplete="email" placeholder=" ">
+                        <label for="email">Email</label>
                     </div>
-                    <div class="service-number">02</div>
-                    <h3>Process, Systems &amp; Automation</h3>
-                    <p>Once the operation is clearer, I help you tighten how work moves. That means mapping the real process, fitting systems to it, and automating the repetitive parts that cost the team time.</p>
-                    <ul class="service-list">
-                        <li>Process mapping</li>
-                        <li>Systems that match the work</li>
-                        <li>Automation where it earns its place</li>
-                        <li>Connecting tools you already have</li>
-                    </ul>
-                </div>
-                <div class="service-card fade-up" data-delay="300">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="4" y="8" width="40" height="32" rx="4" stroke="currentColor" stroke-width="2.5"/>
-                            <circle cx="24" cy="24" r="6" stroke="currentColor" stroke-width="2.5"/>
-                            <path d="M24 18V14M24 34V30M30 24H34M14 24H18M28.24 19.76L31.07 16.93M16.93 31.07L19.76 28.24M28.24 28.24L31.07 31.07M16.93 16.93L19.76 19.76" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
+                    <div class="field">
+                        <input type="text" id="company" name="company" autocomplete="organization" placeholder=" ">
+                        <label for="company">Company (optional)</label>
                     </div>
-                    <div class="service-number">03</div>
-                    <h3>AI for Operations</h3>
-                    <p>AI is a supporting tool, not the starting point. When it genuinely helps an operation, I help you choose it, fit it into the workflow, and get the team using it. If it doesn't help, we don't add it.</p>
-                    <ul class="service-list">
-                        <li>Where AI helps, and where it doesn't</li>
-                        <li>Tool selection that fits the work</li>
-                        <li>Workflow integration</li>
-                        <li>Team training &amp; adoption</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About -->
-    <section class="about" id="about">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-visual fade-up">
-                    <div class="about-card">
-                        <div class="about-card-inner">
-                            <div class="stat-block">
-                                <span class="stat-number">🤝</span>
-                                <span class="stat-label">Collaborative</span>
-                                <span class="stat-desc">I work alongside you</span>
-                            </div>
-                            <div class="stat-divider"></div>
-                            <div class="stat-block">
-                                <span class="stat-number">⚡</span>
-                                <span class="stat-label">Practical</span>
-                                <span class="stat-desc">Solutions that actually work</span>
-                            </div>
-                            <div class="stat-divider"></div>
-                            <div class="stat-block">
-                                <span class="stat-number">📌</span>
-                                <span class="stat-label">Specific</span>
-                                <span class="stat-desc">Your business, not a template</span>
-                            </div>
-                        </div>
+                    <div class="field">
+                        <textarea id="message" name="message" rows="5" required placeholder=" "></textarea>
+                        <label for="message">How can I help?</label>
+                        <p class="field-hint">Tell me how the business runs today, and where you'd like it to be easier...</p>
                     </div>
-                </div>
-                <div class="about-text fade-up" data-delay="150">
-                    <span class="section-label">About</span>
-                    <h2 class="section-title">Built on collaboration,<br>close to the work</h2>
-                    <p>I'm David Cook — an MBA and Product Owner with enterprise experience. I also work on the business side of a family medicine clinic, so the day-to-day of a small operation isn't theoretical for me.</p>
-                    <p>I don't hand you a 100-page deck and walk away. I work <em>with</em> your team, learn the constraints, and help build something that sticks — because the people who have to run it helped shape it.</p>
-                    <p>Collaborative and practical, and built around <em>your</em> business. No cookie-cutter playbook.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- How It Works -->
-    <section class="how-it-works" id="how-it-works">
-        <div class="container">
-            <div class="section-header fade-up">
-                <span class="section-label">How It Works</span>
-                <h2 class="section-title">A straightforward<br>way to work</h2>
-            </div>
-            <div class="steps-grid">
-                <div class="step-item fade-up" data-delay="0">
-                    <div class="step-num">01</div>
-                    <h3>Discovery Call</h3>
-                    <p>We start with a conversation about how the business runs today — what's working, what's heavy, and where you want it to go. No pressure, no sales pitch.</p>
-                </div>
-                <div class="step-item fade-up" data-delay="100">
-                    <div class="step-num">02</div>
-                    <h3>Custom Plan</h3>
-                    <p>I put together a clear, practical plan for your operation — what to tackle first, what it will take, and what we should leave alone.</p>
-                </div>
-                <div class="step-item fade-up" data-delay="200">
-                    <div class="step-num">03</div>
-                    <h3>Build & Implement</h3>
-                    <p>I work alongside your team on the changes — people, process, and systems. No hand-off to someone else. You get who you hired.</p>
-                </div>
-                <div class="step-item fade-up" data-delay="300">
-                    <div class="step-num">04</div>
-                    <h3>Support & Optimize</h3>
-                    <p>I stick around to see it hold up in a real week, train your team, and adjust what doesn't fit. The aim is an operation you can run without me.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="contact" id="contact">
-        <div class="container">
-            <div class="contact-grid">
-                <div class="contact-info fade-up">
-                    <span class="section-label">Get in Touch</span>
-                    <h2 class="section-title">Ready for the business<br>to run better?</h2>
-                    <p>Whether something specific is stuck or you want a second set of eyes on how things run, I'd like to hear from you. Every engagement starts with a conversation.</p>
-                    <div class="contact-details">
-                        <div class="contact-detail">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13L2 4"/></svg>
-                            <a href="mailto:david@cooksystemsconsulting.com">david@cooksystemsconsulting.com</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="contact-form-wrap fade-up" data-delay="150">
-                    <form class="contact-form" id="contactForm" action="https://formspree.io/f/mvzwoqep" method="POST">
-                        <div class="form-group">
-                            <label for="name">Name</label>
-                            <input type="text" id="name" name="name" required placeholder="Your name">
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" required placeholder="you@company.com">
-                        </div>
-                        <div class="form-group">
-                            <label for="company">Company</label>
-                            <input type="text" id="company" name="company" placeholder="Your company (optional)">
-                        </div>
-                        <div class="form-group">
-                            <label for="message">How can I help?</label>
-                            <textarea id="message" name="message" rows="4" required placeholder="Tell me how the business runs today, and where you'd like it to be easier..."></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-full">Send Message</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container footer-inner">
-            <div class="footer-brand">
-                <span class="logo-mark">DC</span>
-                <span class="logo-text">David Cook</span>
-            </div>
-            <p class="footer-copy">&copy; 2026 Cook Systems Consulting, LLC. All rights reserved.</p>
-        </div>
+                    <button type="submit" class="btn btn-dark">Send Message</button>
+                    <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+        </main>
+    </div>
+    <footer>
+        <p>&copy; 2026 Cook Systems Consulting, LLC.</p>
     </footer>
-
+    <script src="content.js"></script>
     <script src="main.js"></script>
 </body>
 </html>
