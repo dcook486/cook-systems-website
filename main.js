@@ -179,6 +179,40 @@ function renderProjects(projects) {
 renderResume(content.resume);
 renderProjects(content.projects || []);
 
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduceMotion) {
+    document.documentElement.classList.add('animate');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach((node) => revealObserver.observe(node));
+}
+
+const sectionLinks = links ? [...links.querySelectorAll('a[href^="#"]')] : [];
+const sections = sectionLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+if (sections.length) {
+    const sectionObserver = new IntersectionObserver((entries) => {
+        const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        const id = '#' + visible.target.id;
+        sectionLinks.forEach((link) => {
+            const active = link.getAttribute('href') === id;
+            link.classList.toggle('active', active);
+            if (active) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
+        });
+    }, { rootMargin: '-18% 0px -55% 0px', threshold: [0.15, 0.4, 0.7] });
+    sections.forEach((section) => sectionObserver.observe(section));
+}
+
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
 if (contactForm && formStatus) {
@@ -187,6 +221,7 @@ if (contactForm && formStatus) {
         const btn = e.target.querySelector('button');
         btn.textContent = 'Sending...';
         btn.disabled = true;
+        formStatus.className = 'form-status';
         formStatus.textContent = 'Sending your message.';
         try {
             const res = await fetch(e.target.action, {
@@ -196,14 +231,17 @@ if (contactForm && formStatus) {
             });
             if (res.ok) {
                 btn.textContent = 'Message Sent!';
+                formStatus.className = 'form-status is-ok';
                 formStatus.textContent = 'Message sent. David will get back to you.';
                 e.target.reset();
             } else {
                 btn.textContent = 'Something went wrong';
+                formStatus.className = 'form-status is-error';
                 formStatus.textContent = 'Something went wrong. You can email david@cooksystemsconsulting.com instead.';
             }
         } catch {
             btn.textContent = 'Something went wrong';
+            formStatus.className = 'form-status is-error';
             formStatus.textContent = 'Something went wrong. You can email david@cooksystemsconsulting.com instead.';
         }
         btn.disabled = false;

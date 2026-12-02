@@ -7,11 +7,25 @@
     <meta name="description" content="Operations and web consulting for small businesses. David Cook helps with how the business runs, and with the website that explains it.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <header class="nav" id="nav">
+        <a class="nav-brand" href="#top">Cook Systems</a>
+        <nav class="nav-links" id="navLinks" aria-label="Sections">
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#work">Work</a>
+            <a href="#resume">Resume</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <a class="nav-cta" href="#contact">Get in touch</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
     <div class="page">
         <header class="nameblock" id="top">
             <h1>Cook Systems Consulting</h1>
@@ -26,19 +40,19 @@
         </aside>
 
         <main id="main">
-            <section id="about">
+            <section class="reveal" id="about">
                 <h2>About</h2>
                 <p>I'm David Cook — an MBA with enterprise experience. I also work on the business side of a family medicine clinic, so the day-to-day of a small operation isn't theoretical for me.</p>
             </section>
 
-            <section id="services">
+            <section class="reveal" id="services">
                 <h2>Services</h2>
                 <div class="cards">
-                    <article class="card">
+                    <article class="card reveal">
                         <h3>Operations Consulting</h3>
                         <p>The work starts with how the business actually runs. I look at the people doing the work, the process they follow, and the systems around them — then help you decide what to change, what to leave alone, and how to make it stick.</p>
                     </article>
-                    <article class="card">
+                    <article class="card reveal">
                         <h3>Web Consulting</h3>
                         <p>I design, build, and update websites for small businesses. A clear explanation of the work, a way for people to get in touch, and changes when the business changes.</p>
                     </article>
@@ -46,37 +60,38 @@
                 <p class="aside-note">AI is a supporting tool, not the starting point. When it genuinely helps an operation, I can help fit it in. If it doesn't help, we don't add it.</p>
             </section>
 
-            <section id="work">
+            <section class="reveal" id="work">
                 <h2>Work</h2>
                 <div class="project-grid" id="projectGrid"></div>
             </section>
 
-            <section id="resume">
+            <section class="reveal" id="resume">
                 <h2>Resume</h2>
                 <p class="section-note">Roles and education are filled in. Bullets under each job, and skills, are marked TODO until I write them. Those blanks are not facts.</p>
                 <div id="resumeRoot"></div>
             </section>
 
-            <section id="contact">
+            <section class="reveal" id="contact">
                 <h2>Contact</h2>
                 <p>Whether something specific is stuck or you want a second set of eyes on how things run, I'd like to hear from you. Every engagement starts with a conversation.</p>
                 <p class="email"><a href="mailto:david@cooksystemsconsulting.com">david@cooksystemsconsulting.com</a></p>
                 <form id="contactForm" action="https://formspree.io/f/mvzwoqep" method="POST">
                     <div class="field">
+                        <input type="text" id="name" name="name" required autocomplete="name" placeholder=" ">
                         <label for="name">Name</label>
-                        <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name">
                     </div>
                     <div class="field">
+                        <input type="email" id="email" name="email" required autocomplete="email" placeholder=" ">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@company.com">
                     </div>
                     <div class="field">
-                        <label for="company">Company</label>
-                        <input type="text" id="company" name="company" autocomplete="organization" placeholder="Your company (optional)">
+                        <input type="text" id="company" name="company" autocomplete="organization" placeholder=" ">
+                        <label for="company">Company (optional)</label>
                     </div>
                     <div class="field">
+                        <textarea id="message" name="message" rows="5" required placeholder=" "></textarea>
                         <label for="message">How can I help?</label>
-                        <textarea id="message" name="message" rows="5" required placeholder="Tell me how the business runs today, and where you'd like it to be easier..."></textarea>
+                        <p class="field-hint">Tell me how the business runs today, and where you'd like it to be easier...</p>
                     </div>
                     <button type="submit" class="btn btn-dark">Send Message</button>
                     <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
