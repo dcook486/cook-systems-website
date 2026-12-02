@@ -17,25 +17,11 @@
 // Previous titles at Mutual of Omaha are past roles. Do not describe
 // David as a current Product Owner.
 // Graduation years are unknown. Leave education dates empty. Do not invent them.
-//
-// Anything with placeholder: true is a blank, not a fact. It renders with a
-// visible TODO treatment. Replace the TODO text, then set placeholder to false.
 // Do not invent accomplishments, clients, or results.
 //
-// Placeholders David still needs to fill:
-// - currentRoles[0] (role-legacy) bullets
-// - currentRoles[1] (role-elevi) bullets
-// - previousRoles[0] (role-po) bullets
-// - previousRoles[1] (role-apo) bullets
-// - previousRoles[2] (role-intern) bullets
-// - skills[0] (skill-1) name
-// - skills[1] (skill-2) name
-// - skills[2] (skill-3) name
-//
-// To add a bullet, replace the placeholder object:
-//   { placeholder: false, text: "What you actually did" }
-// Copy a skill object to add another skill, then set placeholder to false
-// once the name is real.
+// Bullets and skills are intentionally empty and are not shown.
+// Add bullets later inside a role's bullets array: { text: "What you actually did" }
+// Add skills later in the skills array: { name: "Skill name" }
 
 window.SITE_CONTENT = {
     about: "I'm David Cook. I manage business operations for an independent medical clinic with previous enterprise experience. I'm passionate about building systems and optimizing efficiency for teams.",
@@ -48,9 +34,7 @@ window.SITE_CONTENT = {
                 organization: "Family Medicine at Legacy",
                 location: "Omaha, NE",
                 dates: "Jun 2026 to Present",
-                bullets: [
-                    { placeholder: true, text: "TODO: add bullets for this role" }
-                ]
+                bullets: []
             },
             {
                 id: "role-elevi",
@@ -59,9 +43,7 @@ window.SITE_CONTENT = {
                 organization: "ELE'VI Skin and Medical Aesthetics",
                 location: "Omaha, NE",
                 dates: "Jun 2026 to Present",
-                bullets: [
-                    { placeholder: true, text: "TODO: add bullets for this role" }
-                ]
+                bullets: []
             }
         ],
         previousRoles: [
@@ -72,9 +54,7 @@ window.SITE_CONTENT = {
                 organization: "Mutual of Omaha",
                 location: "Omaha, NE",
                 dates: "May 2025 to May 2026",
-                bullets: [
-                    { placeholder: true, text: "TODO: add bullets for this role" }
-                ]
+                bullets: []
             },
             {
                 id: "role-apo",
@@ -83,9 +63,7 @@ window.SITE_CONTENT = {
                 organization: "Mutual of Omaha",
                 location: "Omaha, NE",
                 dates: "Aug 2023 to May 2025",
-                bullets: [
-                    { placeholder: true, text: "TODO: add bullets for this role" }
-                ]
+                bullets: []
             },
             {
                 id: "role-intern",
@@ -94,9 +72,7 @@ window.SITE_CONTENT = {
                 organization: "Mutual of Omaha",
                 location: "Omaha, NE",
                 dates: "May 2023 to Aug 2023",
-                bullets: [
-                    { placeholder: true, text: "TODO: add bullets for this role" }
-                ]
+                bullets: []
             }
         ],
         education: [
@@ -115,11 +91,7 @@ window.SITE_CONTENT = {
                 dates: ""
             }
         ],
-        skills: [
-            { id: "skill-1", placeholder: true, name: "TODO: skill" },
-            { id: "skill-2", placeholder: true, name: "TODO: skill" },
-            { id: "skill-3", placeholder: true, name: "TODO: skill" }
-        ]
+        skills: []
     },
     projects: [
         {

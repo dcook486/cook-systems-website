@@ -51,9 +51,10 @@ function renderResume(resume) {
     root.append(
         renderRoleGroup('Current', 'resume-current-heading', resume.currentRoles || [], { past: false }),
         renderRoleGroup('Previous roles', 'resume-previous-heading', resume.previousRoles || [], { past: true }),
-        renderEducation(resume.education || []),
-        renderSkills(resume.skills || [])
+        renderEducation(resume.education || [])
     );
+    const skills = renderSkills(resume.skills || []);
+    if (skills) root.append(skills);
 }
 
 function renderRoleGroup(label, headingId, roles, options) {
@@ -82,8 +83,13 @@ function renderRoleCard(role, options) {
     const where = [role.organization, role.location].filter(Boolean).join(' · ');
     if (where) card.appendChild(el('p', 'resume-where', where));
     if (role.dates) card.appendChild(el('p', 'resume-dates', role.dates));
-    if (role.bullets && role.bullets.length) card.appendChild(renderBullets(role.bullets));
+    const bullets = visibleBullets(role.bullets);
+    if (bullets.length) card.appendChild(renderBullets(bullets));
     return card;
+}
+
+function visibleBullets(bullets) {
+    return (bullets || []).filter((bullet) => bullet && bullet.text && String(bullet.text).trim() && !isPlaceholder(bullet));
 }
 
 function renderBullets(bullets) {
@@ -126,21 +132,17 @@ function renderEducation(entries) {
 }
 
 function renderSkills(skills) {
+    const real = (skills || []).filter((skill) => skill && skill.name && String(skill.name).trim() && !isPlaceholder(skill));
+    if (!real.length) return null;
     const group = el('div', 'resume-group');
     const heading = el('h3', 'resume-label', 'Skills');
     heading.id = 'resume-skills-heading';
     group.appendChild(heading);
     const list = el('ul', 'skill-list');
     list.setAttribute('aria-labelledby', 'resume-skills-heading');
-    skills.forEach((skill) => {
-        const placeholder = isPlaceholder(skill);
-        const item = el('li', 'skill-chip' + (placeholder ? ' is-placeholder' : ''));
+    real.forEach((skill) => {
+        const item = el('li', 'skill-chip');
         if (skill.id) item.id = skill.id;
-        if (placeholder) {
-            item.dataset.placeholder = 'true';
-            item.appendChild(placeholderFlag());
-            item.setAttribute('aria-label', 'TODO placeholder, not a real skill: ' + skill.name);
-        }
         item.appendChild(el('span', 'skill-name', skill.name));
         list.appendChild(item);
     });
