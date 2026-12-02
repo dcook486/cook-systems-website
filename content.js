@@ -38,6 +38,7 @@
 // once the name is real.
 
 window.SITE_CONTENT = {
+    about: "I'm David Cook. I manage business operations for an independent medical clinic with previous enterprise experience. I'm passionate about building systems and optimizing efficiency for teams.",
     resume: {
         currentRoles: [
             {

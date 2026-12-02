@@ -176,6 +176,9 @@ function renderProjects(projects) {
     });
 }
 
+const aboutText = document.getElementById('aboutText');
+if (aboutText && content.about) aboutText.textContent = content.about;
+
 renderResume(content.resume);
 renderProjects(content.projects || []);
 
