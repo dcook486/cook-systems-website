@@ -4,6 +4,10 @@
     --muted: #5c564e;
     --line: #e6e0d8;
     --card: #ffffff;
+    --blue: #2B4FC7;
+    --blue-deep: #1F4FBF;
+    --gold: #C9A13B;
+    --gold-ink: #8A6E24;
     --display: "Fraunces", Georgia, serif;
     --serif: "Source Serif 4", Georgia, serif;
 }
@@ -17,8 +21,8 @@ body {
     font-size: 18px;
     line-height: 1.65;
 }
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+a { color: var(--blue); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 section[id] { scroll-margin-top: 32px; }
 .skip-link {
     position: absolute; left: 16px; top: -80px; z-index: 10;
@@ -43,7 +47,7 @@ section[id] { scroll-margin-top: 32px; }
 .nameblock {
     grid-column: 1; grid-row: 1;
     padding-bottom: 20px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--blue);
 }
 main { grid-column: 1; grid-row: 2; min-width: 0; }
 .sidecard {
@@ -54,6 +58,7 @@ main { grid-column: 1; grid-row: 2; min-width: 0; }
     align-self: start;
     background: var(--card);
     border: 1px solid var(--line);
+    border-top: 3px solid var(--gold);
     padding: 22px 20px 20px;
     display: flex;
     flex-direction: column;
@@ -75,9 +80,9 @@ h1 {
     font-size: 12px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--gold-ink);
 }
-.sidecard-place { margin: 0 0 8px; font-family: var(--display); font-size: 22px; }
+.sidecard-place { margin: 0 0 8px; font-family: var(--display); font-size: 22px; color: var(--ink); }
 .btn {
     display: inline-flex;
     align-items: center;
@@ -91,9 +96,10 @@ h1 {
     background: transparent;
     color: var(--ink);
 }
-.btn-dark { background: var(--ink); color: var(--paper); }
-.btn-dark:hover { background: #2c2825; }
-.btn-line:hover { background: #f3efe9; }
+.btn-dark { background: var(--blue); border-color: var(--blue); color: #ffffff; }
+.btn-dark:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+.btn-line { border-color: var(--blue); color: var(--blue); }
+.btn-line:hover { background: #eef2fb; }
 .sidecard .btn { width: 100%; }
 
 section { padding: 56px 0 8px; }
@@ -103,6 +109,9 @@ h2 {
     font-size: 32px;
     letter-spacing: -0.02em;
     margin: 0 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--blue);
+    display: inline-block;
 }
 p { margin: 0 0 16px; }
 .section-note, .aside-note { color: var(--muted); font-size: 16px; }
@@ -113,6 +122,8 @@ p { margin: 0 0 16px; }
     border: 1px solid var(--line);
     padding: 20px 22px;
 }
+.card { border-left: 3px solid var(--blue); }
+.card:hover { border-color: #d5deef; border-left-color: var(--blue); }
 .card h3, .project-title, .resume-role-title, .resume-credential {
     font-family: var(--display);
     font-weight: 560;
@@ -123,8 +134,8 @@ p { margin: 0 0 16px; }
 
 .project-grid { display: grid; gap: 16px; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 12px 0; }
-.project-tags li { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.project-link { font-weight: 600; }
+.project-tags li { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-ink); }
+.project-link { font-weight: 600; color: var(--blue); }
 
 .resume-group { margin-top: 28px; }
 .resume-label {
