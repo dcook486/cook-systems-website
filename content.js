@@ -1,5 +1,5 @@
 // Editable site content. No build step — edit this file and refresh.
-// option-a.html, option-b.html, and option-c.html all read this file.
+// index.html reads this file.
 //
 // ADD A PORTFOLIO PROJECT
 // Copy an object in `projects` and set name, summary, url, and tags.
