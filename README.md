@@ -4,6 +4,14 @@ Static site for cooksystemsconsulting.com. Consulting is the lead. The resume an
 
 There is no build step. `wrangler.jsonc` serves this directory as static assets.
 
+`index.html` is a picker for three full design directions. They share `content.js`.
+
+- `option-a.html` — editorial. Warm paper, serif, magazine pacing. No photo.
+- `option-b.html` — bold. Color block, large sans-serif, tight grid. No photo.
+- `option-c.html` — personal. Sidebar and a resume timeline, with an empty spot for a real photo.
+
+There is no illustrated portrait on the site.
+
 ## Add a portfolio project
 
 Edit the `projects` array in `content.js`. Copy an object and set `name`, `summary`, `url`, and `tags`. The site renders one card per object. A longer note is at the top of `content.js`.

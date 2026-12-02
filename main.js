@@ -1,24 +1,29 @@
 const content = window.SITE_CONTENT || { resume: null, projects: [] };
 
 const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 40);
-});
+if (nav) {
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 24);
+    });
+}
 
 const toggle = document.getElementById('navToggle');
 const links = document.getElementById('navLinks');
 
 function setMenu(open) {
+    if (!links || !toggle) return;
     links.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
 }
 
-toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
-links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setMenu(false);
-});
+if (toggle && links) {
+    toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+    links.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setMenu(false);
+    });
+}
 
 function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -38,11 +43,11 @@ function placeholderFlag() {
 
 function renderResume(resume) {
     const root = document.getElementById('resumeRoot');
+    if (!root) return;
     if (!resume) {
-        root.appendChild(el('p', 'section-sub', 'Resume content is missing from content.js.'));
+        root.appendChild(el('p', null, 'Resume content is missing from content.js.'));
         return;
     }
-
     root.append(
         renderRoleGroup('Current', 'resume-current-heading', resume.currentRoles || [], { past: false }),
         renderRoleGroup('Previous roles', 'resume-previous-heading', resume.previousRoles || [], { past: true }),
@@ -56,7 +61,7 @@ function renderRoleGroup(label, headingId, roles, options) {
     const heading = el('h3', 'resume-label', label);
     heading.id = headingId;
     group.appendChild(heading);
-    const grid = el('div', 'role-grid');
+    const grid = el('div', options.past ? 'role-grid role-grid-past' : 'role-grid');
     grid.setAttribute('aria-labelledby', headingId);
     roles.forEach((role) => grid.appendChild(renderRoleCard(role, options)));
     group.appendChild(grid);
@@ -114,7 +119,6 @@ function renderEducation(entries) {
         card.appendChild(el('h4', 'resume-credential', entry.credential));
         if (entry.school) card.appendChild(el('p', 'resume-where', entry.school));
         if (entry.dates) card.appendChild(el('p', 'resume-dates', entry.dates));
-        if (entry.detail) card.appendChild(el('p', 'resume-summary', entry.detail));
         grid.appendChild(card);
     });
     group.appendChild(grid);
@@ -146,12 +150,13 @@ function renderSkills(skills) {
 
 function renderProjects(projects) {
     const grid = document.getElementById('projectGrid');
+    if (!grid) return;
     if (!projects.length) {
-        grid.appendChild(el('p', 'section-sub', 'Add a project to the projects array in content.js.'));
+        grid.appendChild(el('p', null, 'Add a project to the projects array in content.js.'));
         return;
     }
     projects.forEach((project) => {
-        const card = el('article', 'project-card fade-up');
+        const card = el('article', 'project-card');
         card.appendChild(el('h3', 'project-title', project.name));
         card.appendChild(el('p', 'project-summary', project.summary));
         if (project.tags && project.tags.length) {
@@ -172,49 +177,36 @@ function renderProjects(projects) {
 }
 
 renderResume(content.resume);
-renderProjects(content.projects);
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const delay = entry.target.dataset.delay || 0;
-            setTimeout(() => entry.target.classList.add('visible'), +delay);
-            observer.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-
-document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+renderProjects(content.projects || []);
 
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
-contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = e.target.querySelector('button');
-    btn.textContent = 'Sending...';
-    btn.disabled = true;
-    formStatus.textContent = 'Sending your message.';
-    try {
-        const res = await fetch(e.target.action, {
-            method: 'POST',
-            body: new FormData(e.target),
-            headers: { 'Accept': 'application/json' }
-        });
-        if (res.ok) {
-            btn.textContent = 'Message Sent!';
-            btn.style.background = '#059669';
-            formStatus.textContent = 'Message sent. David will get back to you.';
-            e.target.reset();
-        } else {
+if (contactForm && formStatus) {
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = e.target.querySelector('button');
+        btn.textContent = 'Sending...';
+        btn.disabled = true;
+        formStatus.textContent = 'Sending your message.';
+        try {
+            const res = await fetch(e.target.action, {
+                method: 'POST',
+                body: new FormData(e.target),
+                headers: { 'Accept': 'application/json' }
+            });
+            if (res.ok) {
+                btn.textContent = 'Message Sent!';
+                formStatus.textContent = 'Message sent. David will get back to you.';
+                e.target.reset();
+            } else {
+                btn.textContent = 'Something went wrong';
+                formStatus.textContent = 'Something went wrong. You can email david@cooksystemsconsulting.com instead.';
+            }
+        } catch {
             btn.textContent = 'Something went wrong';
-            btn.style.background = '#dc2626';
             formStatus.textContent = 'Something went wrong. You can email david@cooksystemsconsulting.com instead.';
         }
-    } catch {
-        btn.textContent = 'Something went wrong';
-        btn.style.background = '#dc2626';
-        formStatus.textContent = 'Something went wrong. You can email david@cooksystemsconsulting.com instead.';
-    }
-    btn.disabled = false;
-    setTimeout(() => { btn.textContent = 'Send Message'; btn.style.background = ''; }, 3000);
-});
+        btn.disabled = false;
+        setTimeout(() => { btn.textContent = 'Send Message'; }, 3000);
+    });
+}
