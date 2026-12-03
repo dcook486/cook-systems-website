@@ -193,7 +193,7 @@ h2::after {
 p { margin: 0 0 16px; }
 .section-note, .aside-note, .field-hint { color: var(--muted); font-size: 15px; }
 
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .card, .project-card, .resume-card {
     position: relative;
     background: var(--card);
@@ -370,6 +370,7 @@ html.animate .reveal {
 }
 html.animate .reveal.visible { opacity: 1; transform: none; }
 html.animate .cards .card:nth-child(2) { transition-delay: 0.08s; }
+html.animate .cards .card:nth-child(3) { transition-delay: 0.16s; }
 
 @media (max-width: 860px) {
     .nav { padding: 12px 16px; }
