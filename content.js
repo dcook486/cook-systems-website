@@ -95,12 +95,6 @@ window.SITE_CONTENT = {
     },
     projects: [
         {
-            name: "KnowBall",
-            summary: "An NBA player guessing game with daily challenges. You get progressive clues — career stats, teams, accolades — and try to figure out who the player is. Leaderboards, friends, streaks. Built because I'm an NBA nerd and I wanted a game I'd actually play every day.",
-            url: "https://knowball-two.vercel.app",
-            tags: ["NBA", "Daily game"]
-        },
-        {
             name: "Cook Systems Consulting",
             summary: "This website. I help small businesses with the way the operation runs — the people, the process, and the systems around them — and I wanted a place that sounds like me.",
             url: "https://cooksystemsconsulting.com",
