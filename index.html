@@ -128,7 +128,8 @@ const coarsePointer = matchMedia('(pointer: coarse)');
 const outline = [[300,-185],[0,-360],[-310,-180],[-310,180],[0,360],
   [300,185],[300,60],[0,232],[-201,116],[-201,-116],[0,-232],[300,-60]];
 // Eased pointer offsets. Targets track the cursor; these settle so the
-// tilt blends with the idle float and eases back when the pointer leaves.
+// tilt blends with the idle float. Return after the pointer leaves is
+// slower than the engage-on-hover ease.
 const hover = {x:0,y:0,presence:0};
 const hoverTarget = {x:0,y:0,presence:0};
 let pointerClient = null;
@@ -236,7 +237,9 @@ function tick(now){
   const hovering = hoverTarget.presence>0 || hover.presence>.004 || Math.abs(hover.x)>.004 || Math.abs(hover.y)>.004;
   if(hovering || dt>=32){
     elapsed += dt*.00048;
-    const k = 1-Math.exp(-dt/130);
+    const returning = hoverTarget.presence===0 && hoverTarget.x===0 && hoverTarget.y===0;
+    const tau = returning ? 380 : 130;
+    const k = 1-Math.exp(-dt/tau);
     hover.x += (hoverTarget.x-hover.x)*k;
     hover.y += (hoverTarget.y-hover.y)*k;
     hover.presence += (hoverTarget.presence-hover.presence)*k;
