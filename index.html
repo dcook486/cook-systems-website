@@ -123,17 +123,69 @@ setInterval(updateTime,10000);
 const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const coarsePointer = matchMedia('(pointer: coarse)');
 // Project a stack of open hexagons from back to front.
 const outline = [[300,-185],[0,-360],[-310,-180],[-310,180],[0,360],
   [300,185],[300,60],[0,232],[-201,116],[-201,-116],[0,-232],[300,-60]];
+// Eased pointer offsets. Targets track the cursor; these settle so the
+// tilt blends with the idle float. Return after the pointer leaves is
+// slower than the engage-on-hover ease.
+const hover = {x:0,y:0,presence:0};
+const hoverTarget = {x:0,y:0,presence:0};
+let pointerClient = null;
+function resetHover(){
+  pointerClient = null;
+  hover.x = hover.y = hover.presence = 0;
+  hoverTarget.x = hoverTarget.y = hoverTarget.presence = 0;
+}
+function trackablePointer(event){
+  return event.pointerType === 'mouse' || event.pointerType === 'pen';
+}
+function syncPointer(clientX, clientY){
+  if(motion.matches || coarsePointer.matches){
+    hoverTarget.x = hoverTarget.y = hoverTarget.presence = 0;
+    return;
+  }
+  const rect = canvas.getBoundingClientRect();
+  if(rect.width < 2 || rect.height < 2) return;
+  const nx = (clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+  const ny = (clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+  const dist = Math.hypot(nx / .76, ny / .84);
+  if(dist >= 1){
+    hoverTarget.x = hoverTarget.y = hoverTarget.presence = 0;
+    return;
+  }
+  const t = Math.min(1, (1 - dist) / .22);
+  const engage = t * t * (3 - 2 * t);
+  hoverTarget.presence = engage;
+  hoverTarget.x = Math.max(-1, Math.min(1, nx / .76)) * engage;
+  hoverTarget.y = Math.max(-1, Math.min(1, ny / .84)) * engage;
+}
 function draw(phase){
-  const yaw = .38 + .23*Math.sin(phase);
-  const pitch = -.19 + .1*Math.cos(phase);
-  const twist = .29 + .16*Math.sin(phase*.8);
+  const ix = motion.matches ? 0 : hover.x;
+  const iy = motion.matches ? 0 : hover.y;
+  const presence = motion.matches ? 0 : hover.presence;
+  const yaw = .38 + .23*Math.sin(phase) + ix*.26;
+  const pitch = -.19 + .1*Math.cos(phase) - iy*.2;
+  const twist = .29 + .16*Math.sin(phase*.8) + ix*.06;
   const lift = 14*Math.sin(phase*1.5);
+  const nudgeX = ix*20;
+  const nudgeY = iy*16;
+  const zoom = 1 + presence*.04;
+  const depthSpan = 226 + presence*36;
   ctx.clearRect(-500,-500,1000,1000);
+  if(presence > .001){
+    const glow = ctx.createRadialGradient(nudgeX + ix*110, nudgeY + iy*80, 12, nudgeX, nudgeY, 400);
+    glow.addColorStop(0, `rgba(246,250,255,${.2*presence})`);
+    glow.addColorStop(.38, `rgba(120,149,255,${.12*presence})`);
+    glow.addColorStop(1, 'rgba(120,149,255,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(nudgeX, nudgeY, 430, 0, Math.PI*2);
+    ctx.fill();
+  }
   ctx.lineJoin = 'round';
-  const metal = ctx.createLinearGradient(-250,-320,250,320);
+  const metal = ctx.createLinearGradient(-250+ix*120,-320+iy*100,250+ix*120,320+iy*100);
   metal.addColorStop(0,'#7895FF');
   metal.addColorStop(.3,'#F6FAFF');
   metal.addColorStop(.55,'#547BFF');
@@ -142,22 +194,32 @@ function draw(phase){
   for(let i=0;i<=28;i++){
     const depth = i/28-.5;
     const angle = depth*twist;
+    const front = i===28;
     ctx.beginPath();
     for(const [u,v] of outline){
       const x = u*Math.cos(angle)-v*Math.sin(angle);
       const y = u*Math.sin(angle)+v*Math.cos(angle);
-      const z = depth*226;
+      const z = depth*depthSpan;
       const distance = z*Math.cos(yaw)-x*Math.sin(yaw);
       const scale = 2100/(2100-distance);
-      ctx.lineTo(scale*(x*Math.cos(yaw)+z*Math.sin(yaw)),
-        lift+scale*(y*Math.cos(pitch)-distance*Math.sin(pitch)));
+      ctx.lineTo(nudgeX+zoom*scale*(x*Math.cos(yaw)+z*Math.sin(yaw)),
+        nudgeY+lift+zoom*scale*(y*Math.cos(pitch)-distance*Math.sin(pitch)));
     }
     ctx.closePath();
-    ctx.fillStyle = i===28 ? '#7895FF38' : '#0B0E191A';
+    if(!front) ctx.fillStyle = '#0B0E191A';
+    else if(presence === 0) ctx.fillStyle = '#7895FF38';
+    else {
+      const mix = (from, to) => Math.round(from + (to - from) * presence);
+      const sheen = ctx.createLinearGradient(-160+ix*150,-240+iy*120,220+ix*150,240+iy*120);
+      sheen.addColorStop(0, `rgba(120,149,255,${.22 + presence * .04})`);
+      sheen.addColorStop(.42, `rgba(${mix(120,246)},${mix(149,250)},255,${.22 + presence * .08})`);
+      sheen.addColorStop(1, `rgba(${mix(120,69)},${mix(149,107)},${mix(255,235)},.22)`);
+      ctx.fillStyle = sheen;
+    }
     ctx.fill();
     ctx.strokeStyle = metal;
-    ctx.globalAlpha = .42+i*.02;
-    ctx.lineWidth = i===28 ? 4 : 1.65;
+    ctx.globalAlpha = Math.min(1, .42+i*.02+(front ? .18 : .04)*presence);
+    ctx.lineWidth = front ? 4 : 1.65;
     ctx.stroke();
     ctx.globalAlpha = 1;
   }
@@ -170,9 +232,21 @@ function render(){
   }
 }
 function tick(now){
-  if(now-last>=32){
-    elapsed+=Math.min(60,now-last)*.00048;
-    last=now;
+  if(!last) last = now;
+  const dt = Math.min(60, now-last);
+  const hovering = hoverTarget.presence>0 || hover.presence>.004 || Math.abs(hover.x)>.004 || Math.abs(hover.y)>.004;
+  if(hovering || dt>=32){
+    elapsed += dt*.00048;
+    const returning = hoverTarget.presence===0 && hoverTarget.x===0 && hoverTarget.y===0;
+    const tau = returning ? 380 : 130;
+    const k = 1-Math.exp(-dt/tau);
+    hover.x += (hoverTarget.x-hover.x)*k;
+    hover.y += (hoverTarget.y-hover.y)*k;
+    hover.presence += (hoverTarget.presence-hover.presence)*k;
+    if(hoverTarget.presence===0 && hover.presence<.004 && Math.abs(hover.x)<.004 && Math.abs(hover.y)<.004){
+      hover.x = hover.y = hover.presence = 0;
+    }
+    last = now;
     render();
   }
   frame=requestAnimationFrame(tick);
@@ -185,11 +259,44 @@ function resize(){
 }
 function restart(){
   cancelAnimationFrame(frame);
+  resetHover();
+  last = 0;
   resize();
   if(!motion.matches) frame=requestAnimationFrame(tick);
 }
 addEventListener('resize',resize);
+addEventListener('pointermove', event=>{
+  if(!trackablePointer(event)) return;
+  pointerClient = {x:event.clientX, y:event.clientY};
+  syncPointer(event.clientX, event.clientY);
+}, {passive:true});
+addEventListener('scroll', ()=>{
+  if(pointerClient) syncPointer(pointerClient.x, pointerClient.y);
+}, {passive:true});
+addEventListener('pointerdown', event=>{
+  if(trackablePointer(event)) return;
+  resetHover();
+}, {passive:true});
+addEventListener('pointerup', event=>{
+  if(trackablePointer(event)) return;
+  resetHover();
+}, {passive:true});
+addEventListener('pointercancel', resetHover);
+addEventListener('touchend', resetHover, {passive:true});
+addEventListener('touchcancel', resetHover, {passive:true});
+document.documentElement.addEventListener('pointerleave', ()=>{
+  pointerClient = null;
+  hoverTarget.x = hoverTarget.y = hoverTarget.presence = 0;
+});
+addEventListener('blur', ()=>{
+  pointerClient = null;
+  hoverTarget.x = hoverTarget.y = hoverTarget.presence = 0;
+});
 motion.onchange=restart;
+coarsePointer.onchange=()=>{
+  pointerClient = null;
+  hoverTarget.x = hoverTarget.y = hoverTarget.presence = 0;
+};
 restart();
 const form=document.querySelector('form');
 form.onsubmit=async event=>{
